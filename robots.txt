@@ -1,4 +1,4 @@
-# www.moneypenis.com — robots.txt
+# moneypenis.com — robots.txt
 # I Love You Moneypenis · Sébastien Moreu & André Vaszkievicz · Paris 2024
 # © ISBN PF 978-2-492649-21-9 · ISBN GF 978-2-492649-20-2 · INPI n° 4999735 & 4999726
 
@@ -41,49 +41,49 @@ User-agent: Perplexity-User
 Allow: /
 
 # ─── Bots IA — Entraînement des modèles ─────────────────────────────
-# Pour refuser l'entraînement, remplacer "Allow: /" par "Disallow: /"
+# Entraînement refusé (décision du 16/12/2026) : Disallow pour les robots ci-dessous
 User-agent: GPTBot
-Allow: /
+Disallow: /
 
 User-agent: ClaudeBot
-Allow: /
+Disallow: /
 
 User-agent: Google-Extended
-Allow: /
+Disallow: /
 
 User-agent: anthropic-ai
-Allow: /
+Disallow: /
 
 User-agent: CCBot
-Allow: /
+Disallow: /
 
 User-agent: Bytespider
-Allow: /
+Disallow: /
 
 User-agent: Amazonbot
-Allow: /
+Disallow: /
 
 User-agent: Applebot-Extended
-Allow: /
+Disallow: /
 
 User-agent: FacebookBot
-Allow: /
+Disallow: /
 
 User-agent: Meta-ExternalAgent
-Allow: /
+Disallow: /
 
 User-agent: cohere-ai
-Allow: /
+Disallow: /
 
 User-agent: Diffbot
-Allow: /
+Disallow: /
 
 User-agent: omgili
-Allow: /
+Disallow: /
 
 # ─── Règle générique ────────────────────────────────────────────────
 User-agent: *
 Allow: /
 
 # ─── Sitemap ────────────────────────────────────────────────────────
-Sitemap: https://www.moneypenis.com/sitemap.xml
+Sitemap: https://moneypenis.com/sitemap.xml
