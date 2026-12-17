@@ -6048,7 +6048,7 @@ const Logo=({sz=30})=>(
 
 // ── MAIN APP ──────────────────────────────────────────────────────────────────
 export default function App(){
-  const[lang,setLang]=useState("FR");
+  const[lang,setLang]=useState(()=>/^\/en(\/|$)/i.test(window.location.pathname)?"EN":"FR");
   const[ageOk,setAgeOk]=useState(false);
   const[dis,setDis]=useState(false);
   const[bannerDismissed,setBannerDismissed]=useState(false);
