@@ -44,6 +44,10 @@ const IMG={
   portrait_duo:"/portrait-duo.jpg",
 };
 const VID={gate:"/gate.mp4",full:"/full.mp4"};
+// Adresse et titre de chaque langue : français = / ; les autres = /en/, /es/, /pt/…
+const LANG_PATH={"FR":"","EN":"en","ES":"es","PT":"pt","NL":"nl","DE":"de","IT":"it","EL":"el","TR":"tr","PL":"pl","RU":"ru","UK":"uk","LT":"lt","AR":"ar","HE":"he","FA":"fa","KO":"ko","中":"zh","日":"ja"};
+const LANG_TITLE={"FR":"I Love You Moneypenis — un conte de fées pop porn gay","EN":"I Love You Moneypenis — a gay pop porn fairy tale","ES":"I Love You Moneypenis — un cuento de hadas pop porn gay","PT":"I Love You Moneypenis — um conto de fadas pop porn gay","NL":"I Love You Moneypenis — een gay pop porn sprookje","DE":"I Love You Moneypenis — ein Gay Pop Porn Märchen","IT":"I Love You Moneypenis — una fiaba pop porn gay","EL":"I Love You Moneypenis — ένα γκέι ποπ πορνό παραμύθι","TR":"I Love You Moneypenis — bir gay pop porno masalı","PL":"I Love You Moneypenis — gejowska pop porno bajka","RU":"I Love You Moneypenis — гей-поп-порно сказка","UK":"I Love You Moneypenis — гей-поп-порно казка","LT":"I Love You Moneypenis — gėjų pop porno pasaka","AR":"I Love You Moneypenis — حكاية بوب بورنو مثلية","HE":"I Love You Moneypenis — אגדת פופ-פורנו גאה","FA":"I Love You Moneypenis — یک افسانه پاپ پورن همجنس‌گرا","KO":"I Love You Moneypenis — 게이 팝 포르노 동화","中":"I Love You Moneypenis — 同志流行色情童话","日":"I Love You Moneypenis — 大人のためのゲイ童話"};
+const langFromPath=()=>{try{const m=window.location.pathname.match(/^\/([a-z]{2})(\/|$)/i);if(m){const k=Object.keys(LANG_PATH).find(c=>LANG_PATH[c]===m[1].toLowerCase());if(k)return k;}}catch(e){}return "FR";};
 const LANGS=["FR","EN","ES","PT","NL","DE","IT","EL","TR","PL","RU","UK","LT","AR","HE","FA","KO","中","日"];
 const FLAGS={FR:"🇫🇷",EN:"🇬🇧",ES:"🇪🇸",PT:"🇧🇷",NL:"🇳🇱",DE:"🇩🇪",IT:"🇮🇹",EL:"🇬🇷",TR:"🇹🇷",PL:"🇵🇱",RU:"🇷🇺",UK:"🇺🇦",LT:"🇱🇹",AR:"🇸🇦",HE:"🇮🇱",FA:"🇮🇷",KO:"🇰🇷","中":"🇨🇳","日":"🇯🇵"};
 const RTL_LANGS=["AR","HE","FA"];
@@ -6048,7 +6052,7 @@ const Logo=({sz=30})=>(
 
 // ── MAIN APP ──────────────────────────────────────────────────────────────────
 export default function App(){
-  const[lang,setLang]=useState(()=>/^\/en(\/|$)/i.test(window.location.pathname)?"EN":"FR");
+  const[lang,setLang]=useState(langFromPath);
   const[ageOk,setAgeOk]=useState(false);
   const[dis,setDis]=useState(false);
   const[bannerDismissed,setBannerDismissed]=useState(false);
@@ -6199,6 +6203,14 @@ useEffect(()=>{
     const isRTL=RTL_LANGS.includes(lang);
     document.documentElement.dir=isRTL?"rtl":"ltr";
     document.documentElement.lang=lang;
+    try{
+      const here=window.location.pathname;
+      if(here==="/"||/^\/[a-z]{2}\/?$/i.test(here)){
+        const want=LANG_PATH[lang]?"/"+LANG_PATH[lang]+"/":"/";
+        if(here!==want)window.history.replaceState(window.history.state,"",want+window.location.search+window.location.hash);
+        if(LANG_TITLE[lang])document.title=LANG_TITLE[lang];
+      }
+    }catch(e){}
     return()=>{document.documentElement.dir="ltr";};
   },[lang]);
 
